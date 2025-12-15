@@ -7,7 +7,6 @@ import { SidebarProvider, SidebarInset } from '@/components/ui/sidebar';
 import { AppSidebar } from '@/components/layout/app-sidebar';
 import { Header } from '@/components/layout/header';
 import { TaskBoard } from '@/components/tasks/task-board';
-import type { GenerateSmartScheduleOutput } from '@/ai/flows/generate-smart-schedule';
 import { useToast } from '@/hooks/use-toast';
 
 export default function Home() {
@@ -44,28 +43,6 @@ export default function Home() {
       )
     );
   };
-  
-  const handleApplySchedule = (schedule: GenerateSmartScheduleOutput['schedule']) => {
-    const updatedTasks = [...tasks];
-    let tasksUpdated = 0;
-
-    schedule.forEach(scheduledItem => {
-      const taskIndex = updatedTasks.findIndex(t => t.title === scheduledItem.taskTitle);
-      if (taskIndex !== -1) {
-        updatedTasks[taskIndex] = {
-          ...updatedTasks[taskIndex],
-          dueDate: new Date(scheduledItem.endTime),
-        };
-        tasksUpdated++;
-      }
-    });
-
-    setTasks(updatedTasks);
-    toast({
-      title: "Schedule Applied",
-      description: `${tasksUpdated} tasks have been updated with new due dates.`,
-    })
-  };
 
   const filteredTasks = React.useMemo(() => {
     return tasks.filter(task => {
@@ -87,8 +64,6 @@ export default function Home() {
       <SidebarInset className="flex flex-col min-h-svh">
         <Header 
           onAddTask={handleAddTask} 
-          tasks={tasks}
-          onApplySchedule={handleApplySchedule}
         />
         <main className="flex-1 overflow-auto p-4 md:p-6">
           <TaskBoard 

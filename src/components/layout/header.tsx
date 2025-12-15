@@ -1,9 +1,8 @@
 'use client';
 
 import Image from 'next/image';
-import { BrainCircuit, Plus, User } from 'lucide-react';
+import { Plus, User } from 'lucide-react';
 import type { Task } from '@/lib/types';
-import type { GenerateSmartScheduleOutput } from '@/ai/flows/generate-smart-schedule';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Button } from '@/components/ui/button';
 import {
@@ -15,18 +14,15 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { AddTaskDialog } from '@/components/tasks/add-task-dialog';
-import { SmartScheduleDialog } from '@/components/tasks/smart-schedule-dialog';
 import { TaskWiseLogo } from '@/components/icons';
 import { initialCategories } from '@/app/data';
 import { SidebarTrigger } from '../ui/sidebar';
 
 type HeaderProps = {
   onAddTask: (task: Omit<Task, 'id' | 'status'>) => void;
-  tasks: Task[];
-  onApplySchedule: (schedule: GenerateSmartScheduleOutput['schedule']) => void;
 };
 
-export function Header({ onAddTask, tasks, onApplySchedule }: HeaderProps) {
+export function Header({ onAddTask }: HeaderProps) {
   const userAvatar = PlaceHolderImages.find(img => img.id === 'user-avatar');
 
   return (
@@ -37,12 +33,6 @@ export function Header({ onAddTask, tasks, onApplySchedule }: HeaderProps) {
         <h1 className="text-xl font-bold tracking-tight">TaskWise</h1>
       </div>
       <div className="ml-auto flex items-center gap-2">
-        <SmartScheduleDialog tasks={tasks} onApplySchedule={onApplySchedule}>
-          <Button variant="outline" size="sm">
-            <BrainCircuit className="h-4 w-4 mr-2" />
-            Smart Schedule
-          </Button>
-        </SmartScheduleDialog>
         <AddTaskDialog categories={initialCategories} onSave={onAddTask}>
           <Button size="sm">
             <Plus className="h-4 w-4 mr-2" />
